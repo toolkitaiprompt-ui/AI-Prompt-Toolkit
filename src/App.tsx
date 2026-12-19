@@ -70,6 +70,10 @@ function Layout() {
   const [searchOpen, setSearchOpen] = useState(false);
   const hamburgerRef = useRef<HTMLButtonElement>(null);
 
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [location.pathname]);
+
   // Dev/test ad diagnostics — no-op for normal visitors (window.__AD_DIAG only)
   useEffect(() => {
     initAdDiagnostics();
@@ -96,7 +100,7 @@ function Layout() {
     }`;
   return (
     <div className="min-h-screen bg-[#0a0a0f] text-[#e2e8f0] w-full">
-      <header className="sticky top-0 z-50 w-full py-2 md:py-3">
+      <header className="sticky top-0 z-50 w-full border-b border-white/5 bg-[#0a0a0f]/85 py-2 backdrop-blur-xl md:py-3">
         <div className="site-container">
           <div className="glass-nav">
             <Link to="/" className="flex items-center gap-2.5 shrink-0">
@@ -119,7 +123,7 @@ function Layout() {
             </span>
           </Link>
           {/* Desktop nav inside glass */}
-          <nav className="hidden md:flex items-center gap-x-0.5 xl:gap-x-1 flex-wrap justify-center">
+          <nav className="hidden lg:flex items-center gap-x-0.5 xl:gap-x-1 flex-wrap justify-center" aria-label="Primary">
             <NavLink to="/" end className={navLinkClass}>Home</NavLink>
             <NavLink to="/playground" className={navLinkClass}>Playground</NavLink>
             <NavLink to="/tools" className={navLinkClass}>Tools</NavLink>
@@ -138,7 +142,7 @@ function Layout() {
           <button
             ref={hamburgerRef}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden flex items-center justify-center w-10 h-10 rounded-full hover:bg-white/5 transition-colors"
+            className="lg:hidden flex items-center justify-center w-10 h-10 rounded-full hover:bg-white/5 transition-colors"
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-menu"
@@ -153,7 +157,7 @@ function Layout() {
         </div>
         {/* Mobile menu - glass dropdown */}
         {mobileMenuOpen && (
-          <div id="mobile-menu" className="md:hidden mx-4 mt-2 rounded-2xl border border-white/[0.08] bg-slate-900/90 backdrop-blur-xl px-3 py-3 shadow-xl">
+          <div id="mobile-menu" className="lg:hidden mx-4 mt-2 rounded-2xl border border-white/[0.08] bg-slate-900/95 backdrop-blur-xl px-3 py-3 shadow-xl">
             <nav className="space-y-1" aria-label="Mobile">
               <NavLink to="/" end onClick={() => setMobileMenuOpen(false)} className={mobileNavLinkClass}>Home</NavLink>
               <NavLink to="/playground" onClick={() => setMobileMenuOpen(false)} className={mobileNavLinkClass}>Playground</NavLink>

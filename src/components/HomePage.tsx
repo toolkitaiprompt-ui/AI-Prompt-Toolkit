@@ -193,8 +193,6 @@ return (
                 <span className="text-3xl sm:text-4xl md:text-4xl lg:text-5xl xl:text-6xl text-slate-400">in Seconds</span>
               </h1>
 
-              <p className="mb-6 text-2xl font-bold text-red-500">Suraj</p>
-
               {/* Conversion line */}
               <p className="text-lg sm:text-xl font-medium text-amber-200 mb-4 leading-relaxed">
                 Paste any weak prompt → get a stronger version in seconds. No account needed.
@@ -207,11 +205,11 @@ return (
               </p>
 
               {/* CTAs */}
-              <div className="flex flex-wrap gap-4 mb-12">
+              <div className="mb-12 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
                 <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                   <Link
                     to="/tools/advanced-prompt-optimizer"
-                    className="group px-8 py-4 bg-gradient-to-r from-amber-500 to-amber-600 rounded-full font-semibold text-black shadow-lg shadow-amber-500/50 flex items-center gap-2"
+                    className="group flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 px-6 py-3 font-semibold text-black shadow-lg shadow-amber-500/30 sm:w-auto sm:px-8 sm:py-4"
                   >
                     Try Prompt Optimizer Free
                     <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -219,7 +217,7 @@ return (
                 </motion.div>
 
                 <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                  <button onClick={scrollToDemo} className="px-8 py-4 bg-white/5 border border-white/10 rounded-full font-semibold text-white flex items-center gap-2 hover:bg-white/10 transition-colors cursor-pointer">
+                  <button onClick={scrollToDemo} className="flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-6 py-3 font-semibold text-white transition-colors hover:bg-white/10 sm:w-auto sm:px-8 sm:py-4">
                     <Play className="w-5 h-5" />
                     Watch Demo
                   </button>

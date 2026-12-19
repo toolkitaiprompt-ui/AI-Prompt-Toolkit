@@ -83,23 +83,23 @@ p { line-height: 1.65; }
 /* ===== CONTAINER — fluid padding, no breakpoint overrides needed ===== */
 .site-container {
   width: 100%;
-  max-width: 1280px;
+  max-width: 1320px;
   margin: 0 auto;
-  padding: 0 clamp(1rem, 4vw, 2rem);
+  padding: 0 clamp(1rem, 3vw, 2rem);
 }
 
 /* ===== SECTIONS — Consistent spacing ===== */
-.section-lg { padding: 5rem 0; }
-.section-md { padding: 3rem 0; }
+.section-lg { padding: clamp(2.5rem, 5vw, 4.5rem) 0; }
+.section-md { padding: clamp(2rem, 4vw, 3rem) 0; }
 
 /* ===== NAVBAR ===== */
 .glass-nav {
-  background: rgba(255,255,255,0.03);
+  background: rgba(255,255,255,0.045);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.08);
   border-radius: 100px;
-  padding: 4px 6px 4px 20px;
+  padding: 5px 8px 5px 18px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -285,14 +285,9 @@ p { line-height: 1.65; }
 
 /* ===== RESPONSIVE — MOBILE ===== */
 @media (max-width: 767px) {
-  .section-lg { padding: 3rem 0; }
+  .section-lg { padding: 2.75rem 0; }
   .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
   .hero-badge { font-size: 11px; }
-}
-@media (min-width: 768px) and (max-width: 1023px) {
-  /* Tighten the 6-link nav on tablet widths so it stays on one row
-     instead of wrapping to a second line inside the glass pill. */
-  .glass-nav-link { padding: 7px 10px; font-size: 12px; }
 }
 @media (min-width: 1024px) {
   .glass-nav-link { padding: 7px 14px; }
