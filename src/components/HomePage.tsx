@@ -193,6 +193,8 @@ return (
                 <span className="text-3xl sm:text-4xl md:text-4xl lg:text-5xl xl:text-6xl text-slate-400">in Seconds</span>
               </h1>
 
+              <p className="mb-6 text-2xl font-bold text-red-500">Suraj</p>
+
               {/* Conversion line */}
               <p className="text-lg sm:text-xl font-medium text-amber-200 mb-4 leading-relaxed">
                 Paste any weak prompt → get a stronger version in seconds. No account needed.
