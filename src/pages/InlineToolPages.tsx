@@ -102,50 +102,55 @@ export function ToolsDirectoryPage() {
         <p className="text-sm font-semibold uppercase tracking-[0.18em] text-amber-400/80">
           Professional Toolkit
         </p>
-        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">AI World Hub</h1>
+        <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">AI Prompt Engineering Tools</h1>
         <p className="max-w-3xl text-base sm:text-lg text-slate-400">
           Choose from {ACTIVE_TOOL_COUNT} precision tools for prompt engineering teams. Build, format, validate, debug, optimize, secure, and translate — all in the browser.
         </p>
       </div>
 
       {/* Filter Bar */}
-      <div className="mt-6 mb-8 flex flex-col sm:flex-row gap-4 sm:gap-2">
-        <div className="flex-1 sm:w-auto">
-          <div>
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search tools..."
-              className="w-full pl-4 py-2 rounded-xl border border-slate-700 bg-slate-900 text-white outline-none focus:border-amber-400/50 transition"
-              aria-label="Search tools"
-            />
+      <div className="mt-8 mb-6 rounded-2xl border border-white/10 bg-[#111720] p-4 sm:p-5">
+        <label htmlFor="tool-search" className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-slate-400">
+          Search the toolkit
+        </label>
+        <input
+          id="tool-search"
+          type="search"
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          placeholder="Search tools..."
+          className="w-full rounded-xl border border-white/10 bg-[#0b1017] px-4 py-3 text-white outline-none transition placeholder:text-slate-500 focus:border-amber-300/50 focus:ring-2 focus:ring-amber-300/10"
+          aria-label="Search tools"
+        />
+        <div className="mt-4 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div className="space-y-2">
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-400">Filter by category</p>
+            <div className="flex flex-wrap gap-2">
+              {categories.map((cat) => (
+                <button
+                  key={cat.value}
+                  type="button"
+                  onClick={() => setSelectedCategory(cat.value)}
+                  aria-pressed={selectedCategory === cat.value}
+                  className={`rounded-lg border px-3 py-2 text-xs font-medium transition-colors ${
+                    selectedCategory === cat.value
+                      ? "border-amber-300/30 bg-amber-300/10 text-amber-200"
+                      : "border-white/10 bg-white/[0.03] text-slate-400 hover:border-white/20 hover:text-white"
+                  }`}
+                >
+                  {cat.name}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {categories.map((cat) => (
-            <button
-              key={cat.value}
-              type="button"
-              onClick={() => setSelectedCategory(cat.value)}
-              className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all ${
-                selectedCategory === cat.value
-                  ? "bg-amber-500/15 text-amber-300 border border-amber-400/30"
-                  : "bg-slate-900/50 text-slate-400 border border-slate-700/50 hover:border-slate-600"
-              }`}
-            >
-              {cat.name}
-            </button>
-          ))}
-        </div>
-        <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => setShowFreeOnly(!showFreeOnly)}
-            className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all ${
+            aria-pressed={showFreeOnly}
+            className={`self-start rounded-lg border px-3 py-2 text-xs font-medium transition-colors lg:self-auto ${
               showFreeOnly
-                ? "bg-amber-500/15 text-amber-300 border border-amber-400/30"
-                : "bg-slate-900/50 text-slate-400 border border-slate-700/50 hover:border-slate-600"
+                ? "border-amber-300/30 bg-amber-300/10 text-amber-200"
+                : "border-white/10 bg-white/[0.03] text-slate-400 hover:border-white/20 hover:text-white"
             }`}
           >
             {showFreeOnly ? "Show all" : "Free only"}
@@ -153,13 +158,21 @@ export function ToolsDirectoryPage() {
         </div>
       </div>
 
-      <div className="mt-12 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
-        {filtered.map((tool) => (
-          <React.Fragment key={tool.path}>
-            <ToolCard tool={tool} />
-          </React.Fragment>
-        ))}
-      </div>
+      <p className="mb-4 text-sm text-slate-500" aria-live="polite">
+        Showing {filtered.length} of {TOOL_PAGES.length} tools
+      </p>
+      {filtered.length > 0 ? (
+        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          {filtered.map((tool) => (
+            <ToolCard key={tool.path} tool={tool} />
+          ))}
+        </div>
+      ) : (
+        <div className="rounded-2xl border border-white/10 bg-[#111720] px-5 py-12 text-center">
+          <h2 className="text-lg font-semibold text-white">No tools found</h2>
+          <p className="mt-2 text-sm text-slate-400">Try a different search or category filter.</p>
+        </div>
+      )}
 
       {/* Related Tools Section */}
       {relatedTools.length > 0 && (

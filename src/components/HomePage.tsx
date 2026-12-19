@@ -53,17 +53,17 @@ export default function HomePage({ toolPages }: HomePageProps) {
   };
 
   const demoTools = [
-    { name: 'Prompt Optimizer', icon: Sparkles, color: 'from-amber-500 to-amber-600' },
-    { name: 'Token Estimator', icon: Zap, color: 'from-cyan-500 to-blue-500' },
-    { name: 'JSON Validator', icon: CheckCircle2, color: 'from-green-500 to-emerald-500' },
+    { name: 'Prompt Optimizer', icon: Sparkles, color: 'from-amber-400 to-amber-500' },
+    { name: 'Token Estimator', icon: Zap, color: 'from-sky-400 to-blue-500' },
+    { name: 'JSON Validator', icon: CheckCircle2, color: 'from-emerald-400 to-green-500' },
   ];
 
 
   const stats = [
-    { icon: Zap, value: String(ACTIVE_TOOL_COUNT), label: 'Free Tools', color: 'from-blue-500 to-cyan-500' },
-    { icon: Shield, value: '100%', label: 'In-Browser & Private', color: 'from-yellow-500 to-orange-500' },
-    { icon: Clock, value: '0', label: 'Sign-ups Required', color: 'from-amber-500 to-amber-600' },
-    { icon: Award, value: 'Free', label: 'Forever', color: 'from-green-500 to-emerald-500' },
+    { icon: Zap, value: String(ACTIVE_TOOL_COUNT), label: 'Free Tools' },
+    { icon: Shield, value: '100%', label: 'In-Browser & Private' },
+    { icon: Clock, value: '0', label: 'Sign-ups Required' },
+    { icon: Award, value: 'Free', label: 'Forever' },
   ];
 
   const faqs = [
@@ -140,34 +140,20 @@ return (
     <div className="bg-slate-950">
 
       {/* Hero Section */}
-      <section className="relative min-h-[90vh] lg:min-h-screen flex items-center justify-center overflow-hidden">
+      <section className="relative min-h-0 overflow-hidden lg:flex lg:min-h-[calc(100svh-4.25rem)] lg:items-center">
         {/* Background with real image */}
         <div className="absolute inset-0">
-          <img src="/images/hero-ai.webp" alt="" width="1600" height="900" fetchPriority="high" className="hidden md:block absolute inset-0 w-full h-full object-cover opacity-20" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#09090f] via-transparent to-[#09090f]" />
-          <motion.div
-            animate={{
-              scale: [1, 1.2, 1],
-              rotate: [0, 90, 0],
-            }}
-            transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
-            className="absolute -top-1/2 -left-1/2 w-full h-full bg-gradient-to-br from-amber-500/20 to-amber-600/20 blur-3xl"
-          />
-          <motion.div
-            animate={{
-              scale: [1.2, 1, 1.2],
-              rotate: [90, 0, 90],
-            }}
-            transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
-            className="absolute -bottom-1/2 -right-1/2 w-full h-full bg-gradient-to-br from-cyan-500/20 to-blue-500/20 blur-3xl"
-          />
+          <img src="/images/hero-ai.webp" alt="" width="1600" height="900" fetchPriority="high" className="absolute inset-0 hidden h-full w-full object-cover opacity-10 md:block" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#090b10]/70 via-[#090b10]/75 to-[#090b10]" />
+          <div className="pointer-events-none absolute -left-24 top-0 h-96 w-96 rounded-full bg-amber-500/[0.08] blur-[120px]" />
+          <div className="pointer-events-none absolute -bottom-32 -right-20 h-96 w-96 rounded-full bg-sky-500/[0.06] blur-[120px]" />
         </div>
 
         {/* Grid Pattern */}
         <div className="hidden md:block absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:64px_64px]" />
 
         <div className="relative z-10 site-container section-lg">
-          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
             {/* Left: Content — LCP critical: rendered visible (no hidden initial) so the
                 H1 paints instantly from static HTML; no entrance animation on mount */}
             <motion.div
@@ -178,28 +164,28 @@ return (
               <motion.div
                 initial={false}
                 animate={{ opacity: 1, y: 0 }}
-                className="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-full bg-amber-500/10 border border-amber-500/20 mb-6 max-w-full text-xs sm:text-sm"
+                className="mb-6 inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-full border border-amber-300/20 bg-amber-300/[0.08] px-4 py-2 text-xs sm:text-sm"
               >
                 <Sparkles className="w-4 h-4 text-amber-400" />
                 <span className="text-sm text-amber-300">100% Free · No Sign-up · Runs in Your Browser</span>
               </motion.div>
 
               {/* Heading */}
-              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-6xl xl:text-7xl font-bold text-white mb-6 leading-[1.4]">
+              <h1 className="mb-6 text-4xl font-bold leading-[1.15] text-white sm:text-5xl md:text-5xl lg:text-5xl xl:text-6xl">
                 Free AI Prompt Tools{' '}
                 <span className="bg-gradient-to-r from-amber-300 via-amber-400 to-amber-500 bg-clip-text text-transparent">
                   &amp; Optimizer
                 </span>{' '}
-                <span className="text-3xl sm:text-4xl md:text-4xl lg:text-5xl xl:text-6xl text-slate-400">in Seconds</span>
+                <span className="text-3xl text-slate-400 sm:text-4xl md:text-4xl lg:text-4xl xl:text-5xl">in Seconds</span>
               </h1>
 
               {/* Conversion line */}
-              <p className="text-lg sm:text-xl font-medium text-amber-200 mb-4 leading-relaxed">
+              <p className="mb-4 max-w-2xl text-lg font-medium leading-relaxed text-amber-100 sm:text-xl">
                 Paste any weak prompt → get a stronger version in seconds. No account needed.
               </p>
 
               {/* Description */}
-              <p className="text-lg sm:text-xl text-slate-300 mb-8 leading-relaxed">
+              <p className="mb-8 max-w-2xl text-base leading-7 text-slate-300 sm:text-lg">
                 {ACTIVE_TOOL_COUNT} professional tools to format, validate, optimize, and deploy AI prompts at scale.
                 No signup required. 100% in-browser. Enterprise-ready.
               </p>
@@ -209,7 +195,7 @@ return (
                 <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                   <Link
                     to="/tools/advanced-prompt-optimizer"
-                    className="group flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 px-6 py-3 font-semibold text-black shadow-lg shadow-amber-500/30 sm:w-auto sm:px-8 sm:py-4"
+                    className="btn-primary group min-h-12 w-full justify-center px-6 sm:w-auto sm:px-8"
                   >
                     Try Prompt Optimizer Free
                     <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -217,7 +203,7 @@ return (
                 </motion.div>
 
                 <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                  <button onClick={scrollToDemo} className="flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-6 py-3 font-semibold text-white transition-colors hover:bg-white/10 sm:w-auto sm:px-8 sm:py-4">
+                  <button onClick={scrollToDemo} className="btn-secondary min-h-12 w-full justify-center px-6 sm:w-auto sm:px-8">
                     <Play className="w-5 h-5" />
                     Watch Demo
                   </button>
@@ -225,17 +211,17 @@ return (
               </div>
 
               {/* Key Benefits */}
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-400" />
+                  <CheckCircle2 className="h-4 w-4 text-emerald-300" />
                   <span className="text-sm text-slate-300">{ACTIVE_TOOL_COUNT} free tools</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Shield className="w-5 h-5 text-cyan-400" />
+                  <Shield className="h-4 w-4 text-sky-300" />
                   <span className="text-sm text-slate-300">Prompts never leave your device</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Zap className="w-5 h-5 text-amber-400" />
+                  <Zap className="h-4 w-4 text-amber-300" />
                   <span className="text-sm text-slate-300">Instant results, no account</span>
                 </div>
               </div>
@@ -249,7 +235,7 @@ return (
               className="relative"
             >
               {/* Tool Switcher */}
-              <div className="relative mx-auto md:absolute md:-top-5 md:left-1/2 md:-translate-x-1/2 flex flex-wrap justify-center gap-1.5 md:gap-2 z-20 max-w-[280px] sm:max-w-none mb-3 md:mb-0">
+              <div className="relative z-20 mx-auto mb-3 flex max-w-[280px] flex-wrap justify-center gap-1.5 sm:max-w-none md:absolute md:-top-5 md:left-1/2 md:mb-0 md:w-max md:-translate-x-1/2 md:flex-nowrap md:gap-2">
                 {demoTools.map((tool, idx) => (
                   <button
                     key={idx}
@@ -371,17 +357,7 @@ return (
                 </div>
               </motion.div>
 
-              {/* Floating Elements */}
-              <motion.div
-                animate={{ y: [0, -10, 0] }}
-                transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-                className="absolute -top-3 -right-6 lg:-right-12 w-16 h-16 lg:w-24 lg:h-24 bg-gradient-to-br from-amber-500 to-amber-600 rounded-2xl blur-2xl opacity-20 md:opacity-40 pointer-events-none"
-              />
-              <motion.div
-                animate={{ y: [0, 10, 0] }}
-                transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-                className="absolute -bottom-3 -left-6 lg:-left-12 w-20 h-20 lg:w-32 lg:h-32 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-2xl blur-2xl opacity-20 md:opacity-40 pointer-events-none"
-              />
+              <div className="pointer-events-none absolute -right-8 -top-6 h-24 w-24 rounded-full bg-amber-400/[0.06] blur-3xl" />
             </motion.div>
           </div>
 
@@ -390,10 +366,10 @@ return (
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.6 }}
-            className="mt-16 text-center"
+            className="mt-12 text-center"
           >
-            <p className="text-sm text-slate-400 mb-8">Works with prompts for</p>
-            <div className="flex flex-wrap items-center justify-center gap-8 md:gap-12">
+            <p className="mb-5 text-sm text-slate-400">Works with prompts for</p>
+            <div className="flex flex-wrap items-center justify-center gap-6 md:gap-10">
               {[
                 { name: 'ChatGPT', icon: 'openai' },
                 { name: 'Claude', icon: 'anthropic' },
@@ -402,8 +378,8 @@ return (
                 { name: 'Llama', icon: 'meta' },
               ].map((model) => (
                 <div key={model.name} className="flex items-center gap-2.5">
-                  <img src={`/icons/${model.icon}.svg`} alt={model.name} width="28" height="28" className="h-7 w-7 opacity-60" />
-                  <span className="text-sm md:text-base font-semibold text-slate-500">{model.name}</span>
+                  <img src={`/icons/${model.icon}.svg`} alt={model.name} width="24" height="24" className="h-6 w-6 opacity-60 brightness-0 invert" />
+                  <span className="text-sm font-medium text-slate-400">{model.name}</span>
                 </div>
               ))}
             </div>
@@ -412,9 +388,9 @@ return (
       </section>
 
       {/* Stats Section */}
-      <section className="section-lg bg-slate-900/50 mt-16">
+      <section className="section-lg">
         <div className="site-container">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-10">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {stats.map((stat, idx) => (
               <motion.div
                 key={idx}
@@ -422,13 +398,13 @@ return (
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className="text-center"
+                className="rounded-2xl border border-white/10 bg-[#111720] p-4 text-left sm:p-5"
               >
-                <div className={`inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br ${stat.color} mb-4`}>
-                  <stat.icon className="w-8 h-8 text-white" />
+                <div className="mb-4 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04]">
+                  <stat.icon className="h-4 w-4 text-amber-200" />
                 </div>
-                <div className="text-4xl font-bold text-white mb-2">{stat.value}</div>
-                <div className="text-slate-400">{stat.label}</div>
+                <div className="mb-1 text-2xl font-semibold tracking-tight text-white sm:text-3xl">{stat.value}</div>
+                <div className="text-sm text-slate-400">{stat.label}</div>
               </motion.div>
             ))}
           </div>
@@ -436,13 +412,13 @@ return (
       </section>
 
       {/* Popular Tools — quick links to the most-used tools */}
-      <section className="section-lg mt-16">
+      <section className="section-lg">
         <div className="site-container">
           <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} className="text-center mb-8">
-            <h2 className="text-3xl sm:text-4xl font-bold text-white">
+            <h2 className="section-title text-3xl sm:text-4xl">
               Popular Tools
             </h2>
-            <p className="text-base text-slate-400 mt-2">Jump straight into the tools visitors use most.</p>
+            <p className="section-description mt-3 text-base">Jump straight into the tools visitors use most.</p>
           </motion.div>
           <div className="flex flex-wrap justify-center gap-3">
             {[
@@ -471,14 +447,14 @@ return (
       </section>
 
       {/* Useful Prompts — prompt-library role pages visitors can explore next */}
-      <section className="section-lg mt-16">
+      <section className="section-lg">
         <div className="site-container">
           <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} className="text-center mb-8">
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-amber-400/80">Prompt Library</p>
-            <h2 className="text-3xl sm:text-4xl font-bold text-white mt-1">
+            <h2 className="section-title mt-1 text-3xl sm:text-4xl">
               Useful Prompts
             </h2>
-            <p className="text-base text-slate-400 mt-2">Ready-to-copy prompts for 15 professional roles — pair them with the free tools above.</p>
+            <p className="section-description mt-3 text-base">Ready-to-copy prompts for 15 professional roles — pair them with the free tools above.</p>
           </motion.div>
           <div className="flex flex-wrap justify-center gap-3">
             {[
@@ -514,21 +490,21 @@ return (
       </section>
 
       {/* Tools Showcase — Featured AI Tools */}
-      <section className="section-lg mt-16">
+      <section className="section-lg">
         <div className="site-container">
           <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} className="text-center mb-12">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-500/10 border border-amber-500/20 mb-5">
               <Sparkles className="w-4 h-4 text-amber-400" />
               <span className="text-sm text-amber-300 font-medium">Featured Tools</span>
             </div>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6">
+              <h2 className="section-title mb-5 text-3xl sm:text-4xl lg:text-5xl">
                 {ACTIVE_TOOL_COUNT} Professional Tools
                 <br />
                 <span className="bg-gradient-to-r from-amber-300 to-amber-500 bg-clip-text text-transparent">
                   For Perfect Prompts
                 </span>
               </h2>
-            <p className="text-xl text-slate-400 max-w-2xl mx-auto">
+            <p className="section-description mx-auto max-w-2xl text-lg">
               Everything you need to create, validate, optimize, and deploy AI prompts at scale.
             </p>
           </motion.div>
@@ -557,7 +533,7 @@ return (
           >
             <Link
               to="/tools"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-amber-500 to-amber-600 rounded-full font-semibold text-black shadow-lg shadow-amber-500/50 hover:shadow-xl hover:shadow-amber-500/60 transition-shadow"
+              className="btn-primary inline-flex items-center gap-2"
             >
               View All Tools
               <ArrowRight className="w-5 h-5" />
@@ -568,7 +544,7 @@ return (
 
 
       {/* Trending AI Tools */}
-      <section className="section-lg bg-slate-900/30 mt-16">
+      <section className="section-lg border-y border-white/5 bg-[#0d1219]">
         <div className="site-container">
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between mb-12">
             <motion.div
@@ -581,7 +557,7 @@ return (
                 <Zap className="w-4 h-4 text-amber-400" />
                 <span className="text-sm text-amber-300 font-medium">Trending Now</span>
               </div>
-              <h2 className="text-3xl sm:text-4xl font-bold text-white mb-3">
+              <h2 className="section-title mb-3 text-3xl sm:text-4xl">
                 Most Used Tools
               </h2>
               <p className="text-base text-slate-400 max-w-xl">
@@ -624,7 +600,7 @@ return (
 
 
       {/* Why Choose Us */}
-      <section className="section-lg bg-slate-900/50 mt-16">
+      <section className="section-lg border-y border-white/5 bg-[#0d1219]">
         <div className="site-container">
           <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} className="text-center mb-12">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6">
@@ -670,11 +646,11 @@ return (
       </Suspense>
 
       {/* Popular Solutions — problem-based guides visitors can share */}
-      <section className="section-lg mt-16">
+      <section className="section-lg">
         <div className="site-container">
           <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} className="text-center mb-8">
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-amber-400/80">Problem Solved</p>
-            <h2 className="text-3xl sm:text-4xl font-bold text-white mt-1">
+            <h2 className="section-title mt-1 text-3xl sm:text-4xl">
               Popular Solutions
             </h2>
             <p className="text-base text-slate-400 mt-2">Short, shareable guides for the AI problems everyone hits.</p>
@@ -715,7 +691,7 @@ return (
       <CategoryShowcase />
 
       {/* FAQ Section */}
-      <section className="section-lg bg-slate-900/50 mt-16">
+      <section className="section-lg border-y border-white/5 bg-[#0d1219]">
         <div className="site-container">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -742,7 +718,7 @@ return (
       </section>
 
       {/* Final CTA */}
-      <section className="section-lg mt-16">
+      <section className="section-lg">
         <div className="site-container text-center">
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
@@ -750,7 +726,7 @@ return (
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <h2 className="text-4xl sm:text-5xl font-bold text-white mb-8">
+            <h2 className="section-title mb-6 text-3xl sm:text-4xl lg:text-5xl">
               Ready to Build
               <br />
               <span className="bg-gradient-to-r from-amber-300 via-amber-400 to-amber-500 bg-clip-text text-transparent">
@@ -769,7 +745,7 @@ return (
               </Link>
               <Link
                 to="/blog"
-                className="px-8 py-4 bg-white/5 border border-white/10 rounded-xl font-semibold text-white hover:bg-white/10 transition-colors"
+                className="btn-secondary"
               >
                 Read Our Blog
               </Link>

@@ -152,7 +152,7 @@ export default function BlogCard({ post }: { post: BlogPost }) {
   const visual = getBlogPostVisual(post.slug);
 
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-[20px] border border-white/[0.06] bg-white/[0.02] shadow-lg transition-all duration-500 hover:border-white/[0.15] hover:bg-white/[0.04] hover:shadow-xl hover:shadow-amber-500/5">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#263140] bg-[#111720] shadow-lg transition-all duration-300 hover:border-[#3a4656] hover:bg-[#141c27]">
       {/* Image */}
       <div className="relative overflow-hidden bg-slate-900">
         <div className={`absolute inset-0 animate-pulse bg-gradient-to-r from-slate-800 via-slate-700 to-slate-900 transition-opacity ${loaded ? "opacity-0" : "opacity-100"}`} />
@@ -175,22 +175,22 @@ export default function BlogCard({ post }: { post: BlogPost }) {
       {/* Content */}
       <div className="flex flex-1 flex-col p-5">
         {/* Category */}
-        <p className="mb-2 inline-flex self-start rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-300/90">
+        <p className="mb-3 inline-flex self-start rounded-full border border-amber-300/20 bg-amber-300/[0.08] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-amber-200">
           {post.category}
         </p>
 
         {/* Title */}
-        <h3 className="mb-2 text-base font-semibold leading-snug tracking-tight text-white">
+        <h3 className="mb-2 text-lg font-semibold leading-snug tracking-tight text-white">
           {post.title}
         </h3>
 
         {/* Excerpt */}
-        <p className="mb-3 text-xs leading-5 text-slate-400 flex-1">
+        <p className="mb-4 flex-1 text-sm leading-6 text-slate-400">
           {post.excerpt}
         </p>
 
         {/* Meta + CTA */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.06] pt-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-4">
           <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-500">
             <span>{post.date}</span>
             <span className="hidden sm:inline">·</span>

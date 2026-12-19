@@ -104,20 +104,20 @@ function ToolContainer({
   }, [toolSlug, tool?.path]);
 
   return (
-    <section className="site-container section-lg space-y-16">
-      <div className="rounded-[20px] sm:rounded-[28px] border border-white/10 bg-gradient-to-br from-slate-900/80 via-slate-950/60 to-slate-950/80 p-5 sm:p-8 shadow-2xl shadow-indigo-500/10">
+    <section className="site-container section-lg space-y-12">
+      <div className="rounded-2xl border border-white/10 bg-[#111720] p-5 shadow-xl sm:p-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-6">
           {tool && (
-            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-[14px] bg-slate-900/80 border border-white/10">
-              <tool.icon className="h-8 w-8 text-white" aria-hidden="true" />
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04]">
+              <tool.icon className="h-7 w-7 text-amber-200" aria-hidden="true" />
             </div>
           )}
           <div className="flex-1 space-y-3">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-amber-400/80">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-amber-300">
                 {tool?.premium ? "Premium Tool" : "Free Tool"}
               </p>
-              <h1 className="mt-1 text-3xl font-bold tracking-tight text-white">{title}</h1>
+              <h1 className="mt-1 text-3xl font-bold tracking-tight text-white sm:text-4xl">{title}</h1>
             </div>
             <p className="max-w-2xl text-base leading-7 text-slate-400">{description}</p>
             {tool?.keyBenefits && (
@@ -157,7 +157,7 @@ function ToolContainer({
         </div>
       </div>
 
-      <div className="rounded-[24px] border border-white/10 bg-slate-950/80 p-6 shadow-xl">
+      <div className="rounded-2xl border border-white/10 bg-[#0f141c] p-4 shadow-xl sm:p-6">
         <div className="space-y-4">{children}</div>
       </div>
 

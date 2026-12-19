@@ -99,8 +99,8 @@ function Layout() {
         : "text-slate-300 hover:bg-white/5 hover:text-white border border-transparent"
     }`;
   return (
-    <div className="min-h-screen bg-[#0a0a0f] text-[#e2e8f0] w-full">
-      <header className="sticky top-0 z-50 w-full border-b border-white/5 bg-[#0a0a0f]/85 py-2 backdrop-blur-xl md:py-3">
+    <div className="app-shell w-full text-[#e2e8f0]">
+      <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-[#090b10]/90 py-2 backdrop-blur-xl md:py-3">
         <div className="site-container">
           <div className="glass-nav">
             <Link to="/" className="flex items-center gap-2.5 shrink-0">
@@ -157,7 +157,7 @@ function Layout() {
         </div>
         {/* Mobile menu - glass dropdown */}
         {mobileMenuOpen && (
-          <div id="mobile-menu" className="lg:hidden mx-4 mt-2 rounded-2xl border border-white/[0.08] bg-slate-900/95 backdrop-blur-xl px-3 py-3 shadow-xl">
+          <div id="mobile-menu" className="lg:hidden mx-4 mt-2 rounded-2xl border border-white/10 bg-[#111720] px-3 py-3 shadow-2xl">
             <nav className="space-y-1" aria-label="Mobile">
               <NavLink to="/" end onClick={() => setMobileMenuOpen(false)} className={mobileNavLinkClass}>Home</NavLink>
               <NavLink to="/playground" onClick={() => setMobileMenuOpen(false)} className={mobileNavLinkClass}>Playground</NavLink>
@@ -278,7 +278,7 @@ function Layout() {
       </main>
 
       {/* Mobile sticky bottom ad bar (mobile only, dismissible) */}
-      <footer className="border-t border-white/10 bg-[#070707] w-full">
+      <footer className="w-full border-t border-white/10 bg-[#080b10]">
         <div className="site-container section-lg">
           <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
             <div className="space-y-4">
